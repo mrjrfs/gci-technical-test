@@ -1,0 +1,47 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: gci_test
+      MYSQL_ROOT_PASSWORD: secret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  laravel:
+    build:
+      context: ./laravel
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: gci_test
+      DB_USERNAME: root
+      DB_PASSWORD: secret
+    depends_on:
+      db:
+        condition: service_healthy
+
+  nextjs:
+    build:
+      context: ./nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      API_URL: http://laravel:8000/api
+    depends_on:
+      - laravel
+
+volumes:
+  mysql_data:
