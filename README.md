@@ -16,11 +16,10 @@ Aplikasi web manajemen post sederhana dengan autentikasi (Sign Up, Sign In, Sign
 - PHP `^8.3` & Composer
 - MySQL `8.x` (atau kompatibel)
 - Node.js `^20` / `22.x` & npm
-- *(Opsional)* Docker & Docker Compose untuk menjalankan seluruh stack sekaligus
 
 ---
 
-## Cara Instal & Menjalankan (Manual)
+## Cara Instal & Menjalankan
 
 ### 1. Backend (`laravel/`)
 
@@ -81,22 +80,6 @@ Frontend akan berjalan di `http://localhost:3000`.
 
 ---
 
-## Cara Menjalankan dengan Docker Compose
-
-> Pastikan port `3000`, `8000`, dan `3306` tidak sedang dipakai oleh service lokal lain.
-
-```bash
-docker compose up --build
-```
-
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:8000`
-- Database MySQL: port `3306` (`DB_DATABASE=gci_test`)
-
-Container Laravel akan menjalankan `php artisan migrate --force` secara otomatis saat startup.
-
----
-
 ## Daftar Endpoint API
 
 Base URL: `/api` (semua request wajib menyertakan header `Accept: application/json`).
@@ -120,7 +103,6 @@ Base URL: `/api` (semua request wajib menyertakan header `Accept: application/js
 /
 ├── laravel/            # Backend REST API (Laravel + Sanctum)
 ├── nextjs/             # Frontend App Router (Next.js + Tailwind CSS + DaisyUI)
-├── docker-compose.yml  # Menjalankan db, laravel, dan nextjs sekaligus
 ├── README.md
 └── AGENTS.md
 ```
@@ -137,4 +119,4 @@ Base URL: `/api` (semua request wajib menyertakan header `Accept: application/js
 6. **Pagination server-side fixed 10/halaman**: `PostController@index` mengunci `paginate(10)` dengan eager loading `user` (`with('user')`) dan pengurutan terbaru lebih dulu (`latest()->orderByDesc('id')`), mengabaikan parameter `per_page` dari client.
 7. **Otorisasi via `PostPolicy`**: Kepemilikan post ditegakkan di backend melalui `PostPolicy` (`update` dan `delete`) yang mengembalikan `403`, walaupun frontend juga menyembunyikan tombol Edit/Delete bila `is_owner` bernilai `false`.
 8. **Response Delete `200`**: `DELETE /api/posts/{id}` mengembalikan status `200` dengan pesan JSON (bukan `204`) sesuai kontrak API pada spesifikasi tes.
-9. **Kompilasi Tailwind v4 + DaisyUI v5 dengan `@tailwindcss/postcss` (`--webpack`)**: Menggunakan `@tailwindcss/postcss` melalui `postcss.config.mjs` dan flag `--webpack` pada script `dev`/`build` di `nextjs/package.json` untuk memastikan kompatibilitas penuh saat build di Windows maupun Linux container.
+9. **Kompilasi Tailwind v4 + DaisyUI v5 dengan `@tailwindcss/postcss` (`--webpack`)**: Menggunakan `@tailwindcss/postcss` melalui `postcss.config.mjs` dan flag `--webpack` pada script `dev`/`build` di `nextjs/package.json` untuk memastikan kompatibilitas penuh saat build.
