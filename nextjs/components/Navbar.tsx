@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { logoutAction } from "@/app/actions/auth";
 import { getAuthToken } from "@/lib/auth";
 
 export async function Navbar() {
@@ -20,6 +21,11 @@ export async function Navbar() {
             <Link href="/posts/new" className="btn btn-primary btn-sm">
               New Post
             </Link>
+            <form action={logoutAction}>
+              <button type="submit" className="btn btn-outline btn-sm">
+                Sign Out
+              </button>
+            </form>
           </>
         ) : (
           <>
