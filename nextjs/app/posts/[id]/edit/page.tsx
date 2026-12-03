@@ -27,7 +27,7 @@ export default async function EditPostPage({
   if (!res.ok || !res.data.data) {
     return (
       <div role="alert" className="alert alert-error">
-        <span>{res.data.message ?? "Failed to load post."}</span>
+        <span>{res.data.message ?? "Post belum bisa dimuat. Coba lagi nanti."}</span>
       </div>
     );
   }
@@ -39,12 +39,12 @@ export default async function EditPostPage({
       <div className="flex flex-col gap-4">
         <div role="alert" className="alert alert-error">
           <span>
-            403 Forbidden: You do not have permission to edit this post.
+            403 Forbidden: Anda tidak memiliki izin untuk mengedit post ini.
           </span>
         </div>
         <div>
-          <Link href={`/posts/${post.id}`} className="btn btn-ghost btn-sm">
-            &larr; Back to Post
+          <Link href={`/posts/${post.id}`} className="btn btn-ghost min-h-11">
+            &larr; Kembali ke post
           </Link>
         </div>
       </div>
@@ -56,8 +56,8 @@ export default async function EditPostPage({
   return (
     <PostForm
       heading="Edit Post"
-      submitLabel="Save Changes"
-      pendingLabel="Saving..."
+      submitLabel="Simpan Perubahan"
+      pendingLabel="Menyimpan..."
       cancelHref={`/posts/${post.id}`}
       initialTitle={post.title}
       initialContent={post.content}

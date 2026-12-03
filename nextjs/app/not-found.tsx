@@ -2,15 +2,17 @@ import Link from "next/link";
 
 export default function NotFoundPage() {
   return (
-    <div className="card bg-base-100 shadow-sm mx-auto max-w-md">
-      <div className="card-body items-center text-center gap-3">
-        <h1 className="card-title text-2xl">404 - Not Found</h1>
+    <div className="card bg-base-100 border border-base-300 shadow-sm mx-auto max-w-md">
+      <div className="card-body p-6 items-center text-center gap-3">
+        <h1 className="font-display font-semibold text-2xl">
+          404 - Tidak Ditemukan
+        </h1>
         <p className="text-sm text-base-content/70">
-          The page or post you are looking for could not be found.
+          Halaman atau post yang Anda cari tidak ditemukan.
         </p>
         <div className="card-actions mt-2">
-          <Link href="/posts" className="btn btn-primary btn-sm">
-            Back to Posts
+          <Link href="/" className="btn btn-primary min-h-11">
+            Kembali ke Beranda
           </Link>
         </div>
       </div>

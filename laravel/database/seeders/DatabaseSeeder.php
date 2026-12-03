@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
         );
 
         if ($user->posts()->count() === 0) {
-            Post::factory(15)->for($user)->create();
+            Post::factory(15)->for($user, 'author')->create();
         }
     }
 }

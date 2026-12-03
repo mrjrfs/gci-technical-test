@@ -40,12 +40,13 @@ export async function createPostAction(
     return {
       error: res.data.errors
         ? undefined
-        : (res.data.message ?? "Failed to create post."),
+        : (res.data.message ?? "Gagal membuat post."),
       errors: res.data.errors,
       values: { title, content },
     };
   }
 
+  revalidatePath("/");
   revalidatePath("/posts");
   redirect(`/posts/${res.data.data.id}`);
 }
@@ -72,12 +73,14 @@ export async function updatePostAction(
     return {
       error: res.data.errors
         ? undefined
-        : (res.data.message ?? "Failed to update post."),
+        : (res.data.message ?? "Gagal memperbarui post."),
       errors: res.data.errors,
       values: { title, content },
     };
   }
 
+  revalidatePath("/");
+  revalidatePath(`/read/${postId}`);
   revalidatePath("/posts");
   revalidatePath(`/posts/${postId}`);
   redirect(`/posts/${postId}`);
@@ -97,10 +100,12 @@ export async function deletePostAction(
 
   if (!res.ok) {
     return {
-      error: res.data.message ?? "Failed to delete post.",
+      error: res.data.message ?? "Gagal menghapus post.",
     };
   }
 
+  revalidatePath("/");
+  revalidatePath(`/read/${postId}`);
   revalidatePath("/posts");
   redirect("/posts");
 }

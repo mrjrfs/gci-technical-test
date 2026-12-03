@@ -17,16 +17,16 @@ export function AuthForm({ mode, action, registered = false }: AuthFormProps) {
   const isRegister = mode === "register";
 
   return (
-    <div className="mx-auto max-w-md">
-      <div className="card bg-base-100 shadow-sm">
-        <div className="card-body gap-4">
-          <h1 className="card-title text-2xl">
+    <div className="mx-auto max-w-md w-full">
+      <div className="card bg-base-100 border border-base-300 shadow-sm">
+        <div className="card-body p-6 gap-4">
+          <h1 className="font-display font-semibold text-2xl">
             {isRegister ? "Sign Up" : "Sign In"}
           </h1>
 
           {registered && !state.error && (
             <div role="alert" className="alert alert-success text-sm">
-              <span>Account created successfully. Please sign in.</span>
+              <span>Akun berhasil dibuat. Silakan Sign In.</span>
             </div>
           )}
 
@@ -36,94 +36,117 @@ export function AuthForm({ mode, action, registered = false }: AuthFormProps) {
             </div>
           )}
 
-          <form action={formAction} className="flex flex-col gap-3">
+          <form action={formAction} className="flex flex-col gap-4">
             {isRegister && (
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Name</legend>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="auth-name"
+                  className="text-sm font-medium text-base-content"
+                >
+                  Nama
+                </label>
                 <input
+                  id="auth-name"
                   type="text"
                   name="name"
                   defaultValue={state.values?.name ?? ""}
-                  placeholder="Your name"
-                  className={`input w-full ${
+                  placeholder="Nama lengkap"
+                  className={`input w-full min-h-11 ${
                     state.errors?.name ? "input-error" : ""
                   }`}
                   required
                 />
                 {state.errors?.name && (
-                  <p className="text-error text-xs mt-1">
-                    {state.errors.name[0]}
-                  </p>
+                  <p className="text-error text-sm">{state.errors.name[0]}</p>
                 )}
-              </fieldset>
+              </div>
             )}
 
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Email</legend>
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="auth-email"
+                className="text-sm font-medium text-base-content"
+              >
+                Email
+              </label>
               <input
+                id="auth-email"
                 type="email"
                 name="email"
                 defaultValue={state.values?.email ?? ""}
-                placeholder="you@example.com"
-                className={`input w-full ${
+                placeholder="nama@contoh.com"
+                className={`input w-full min-h-11 ${
                   state.errors?.email ? "input-error" : ""
                 }`}
                 required
               />
               {state.errors?.email && (
-                <p className="text-error text-xs mt-1">
-                  {state.errors.email[0]}
-                </p>
+                <p className="text-error text-sm">{state.errors.email[0]}</p>
               )}
-            </fieldset>
+            </div>
 
-            <fieldset className="fieldset">
-              <legend className="fieldset-legend">Password</legend>
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="auth-password"
+                className="text-sm font-medium text-base-content"
+              >
+                Password
+              </label>
               <input
+                id="auth-password"
                 type="password"
                 name="password"
-                placeholder="••••••••"
-                className={`input w-full ${
+                placeholder="Masukkan password"
+                className={`input w-full min-h-11 ${
                   state.errors?.password ? "input-error" : ""
                 }`}
                 required
               />
-              {state.errors?.password && (
-                <p className="text-error text-xs mt-1">
-                  {state.errors.password[0]}
+              {isRegister && !state.errors?.password && (
+                <p className="text-sm text-base-content/70">
+                  Minimal 8 karakter.
                 </p>
               )}
-            </fieldset>
+              {state.errors?.password && (
+                <p className="text-error text-sm">{state.errors.password[0]}</p>
+              )}
+            </div>
 
             {isRegister && (
-              <fieldset className="fieldset">
-                <legend className="fieldset-legend">Confirm Password</legend>
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="auth-password-confirmation"
+                  className="text-sm font-medium text-base-content"
+                >
+                  Konfirmasi Password
+                </label>
                 <input
+                  id="auth-password-confirmation"
                   type="password"
                   name="password_confirmation"
-                  placeholder="••••••••"
-                  className={`input w-full ${
+                  placeholder="Ulangi password"
+                  className={`input w-full min-h-11 ${
                     state.errors?.password_confirmation ? "input-error" : ""
                   }`}
                   required
                 />
                 {state.errors?.password_confirmation && (
-                  <p className="text-error text-xs mt-1">
+                  <p className="text-error text-sm">
                     {state.errors.password_confirmation[0]}
                   </p>
                 )}
-              </fieldset>
+              </div>
             )}
 
             <button
               type="submit"
               disabled={isPending}
-              className="btn btn-primary mt-2 w-full"
+              className="btn btn-primary w-full min-h-11 mt-1"
             >
               {isPending
                 ? isRegister
-                  ? "Creating account..."
-                  : "Signing in..."
+                  ? "Membuat akun..."
+                  : "Memproses..."
                 : isRegister
                   ? "Sign Up"
                   : "Sign In"}
@@ -133,15 +156,15 @@ export function AuthForm({ mode, action, registered = false }: AuthFormProps) {
           <div className="text-center text-sm text-base-content/70">
             {isRegister ? (
               <>
-                Already have an account?{" "}
-                <Link href="/login" className="link link-primary">
+                Sudah punya akun?{" "}
+                <Link href="/login" className="link link-primary font-medium">
                   Sign In
                 </Link>
               </>
             ) : (
               <>
-                Don&apos;t have an account?{" "}
-                <Link href="/register" className="link link-primary">
+                Belum punya akun?{" "}
+                <Link href="/register" className="link link-primary font-medium">
                   Sign Up
                 </Link>
               </>

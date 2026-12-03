@@ -39,18 +39,18 @@ export function DeletePostButton({ postId, postTitle }: DeletePostButtonProps) {
       <button
         type="button"
         onClick={openModal}
-        className="btn btn-error btn-outline btn-sm"
+        className="btn btn-ghost text-error min-h-11"
       >
-        Delete
+        Hapus
       </button>
 
       <dialog ref={dialogRef} className="modal">
-        <div className="modal-box">
-          <h3 className="text-lg font-bold">Delete Post</h3>
-          <p className="py-4 text-sm text-base-content/80">
-            Are you sure you want to delete{" "}
+        <div className="modal-box bg-base-100 border border-base-300 shadow-sm p-6">
+          <h3 className="font-display font-semibold text-lg">Hapus Post</h3>
+          <p className="py-4 text-base text-base-content/80">
+            Apakah Anda yakin ingin menghapus{" "}
             <span className="font-semibold">&ldquo;{postTitle}&rdquo;</span>?
-            This action cannot be undone.
+            Tindakan ini tidak dapat dibatalkan.
           </p>
 
           {error && (
@@ -59,28 +59,28 @@ export function DeletePostButton({ postId, postTitle }: DeletePostButtonProps) {
             </div>
           )}
 
-          <div className="modal-action">
+          <div className="modal-action flex-col-reverse sm:flex-row gap-2">
             <button
               type="button"
               onClick={closeModal}
               disabled={isPending}
-              className="btn btn-ghost"
+              className="btn btn-ghost min-h-11 w-full sm:w-auto"
             >
-              Cancel
+              Batal
             </button>
             <button
               type="button"
               onClick={handleConfirm}
               disabled={isPending}
-              className="btn btn-error"
+              className="btn btn-error min-h-11 w-full sm:w-auto"
             >
-              {isPending ? "Deleting..." : "Confirm Delete"}
+              {isPending ? "Menghapus..." : "Hapus"}
             </button>
           </div>
         </div>
         <form method="dialog" className="modal-backdrop">
           <button type="submit" disabled={isPending}>
-            close
+            tutup
           </button>
         </form>
       </dialog>

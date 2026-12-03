@@ -2,62 +2,54 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Actions\Auth\LoginUser;
+use App\Actions\Auth\LogoutUser;
+use App\Actions\Auth\RegisterUser;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Resources\UserResource;
-use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
     /**
      * Register a new user account.
      */
-    public function register(RegisterRequest $request): JsonResponse
+    public function register(RegisterRequest $request, RegisterUser $registerUser): JsonResponse
     {
-        $user = User::create($request->validated());
+        $user = $registerUser->execute($request->validated());
 
         return response()->json([
-            'message' => 'User registered successfully.',
+            'message' => 'Registrasi berhasil.',
             'user' => new UserResource($user),
         ], 201);
     }
 
     /**
-     * Authenticate a user and issue a Sanctum personal access token.
+     * Authenticate a user and issue a signed JWT token.
      */
-    public function login(LoginRequest $request): JsonResponse
+    public function login(LoginRequest $request, LoginUser $loginUser): JsonResponse
     {
-        $credentials = $request->validated();
-        $user = User::where('email', $credentials['email'])->first();
-
-        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
-            return response()->json([
-                'message' => 'Invalid email or password.',
-            ], 401);
-        }
-
-        $token = $user->createToken('auth_token')->plainTextToken;
+        $result = $loginUser->execute($request->validated());
 
         return response()->json([
-            'message' => 'Logged in successfully.',
-            'user' => new UserResource($user),
-            'token' => $token,
+            'message' => 'Login berhasil.',
+            'user' => new UserResource($result['user']),
+            'token' => $result['token'],
         ], 200);
     }
 
     /**
-     * Revoke the current access token.
+     * Revoke the active JWT token.
      */
-    public function logout(Request $request): JsonResponse
+    public function logout(Request $request, LogoutUser $logoutUser): JsonResponse
     {
-        $request->user()->currentAccessToken()->delete();
+        $logoutUser->execute($request->bearerToken());
 
         return response()->json([
-            'message' => 'Logged out successfully.',
+            'message' => 'Logout berhasil.',
         ], 200);
     }
 }

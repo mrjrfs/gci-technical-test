@@ -4,9 +4,9 @@ import { PostForm } from "@/components/PostForm";
 export default function NewPostPage() {
   return (
     <PostForm
-      heading="Create Post"
-      submitLabel="Publish Post"
-      pendingLabel="Publishing..."
+      heading="Buat Post"
+      submitLabel="Simpan Post"
+      pendingLabel="Menyimpan..."
       cancelHref="/posts"
       action={createPostAction}
     />

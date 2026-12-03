@@ -18,6 +18,17 @@ export interface Post {
   updated_at: string;
 }
 
+export interface PublicPost {
+  id: number;
+  title: string;
+  content: string;
+  author: {
+    name: string;
+  };
+  created_at: string;
+  updated_at: string;
+}
+
 export interface PaginationLinks {
   first: string | null;
   last: string | null;
@@ -34,8 +45,8 @@ export interface PaginationMeta {
   total: number;
 }
 
-export interface PaginatedPosts {
-  data: Post[];
+export interface PaginatedPosts<T = Post> {
+  data: T[];
   links: PaginationLinks;
   meta: PaginationMeta;
 }

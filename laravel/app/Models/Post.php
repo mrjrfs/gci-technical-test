@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['user_id', 'title', 'content'])]
+#[Fillable(['title', 'content'])]
 class Post extends Model
 {
     /** @use HasFactory<PostFactory> */
@@ -17,8 +17,8 @@ class Post extends Model
     /**
      * Get the author of the post.
      */
-    public function user(): BelongsTo
+    public function author(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

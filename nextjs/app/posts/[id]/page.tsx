@@ -2,14 +2,8 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { DeletePostButton } from "@/components/DeletePostButton";
 import { apiFetch } from "@/lib/api";
+import { formatDate } from "@/lib/format";
 import type { ApiErrorPayload, Post } from "@/lib/types";
-
-function formatDate(isoString: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(isoString));
-}
 
 export default async function PostDetailPage({
   params,
@@ -33,7 +27,7 @@ export default async function PostDetailPage({
   if (!res.ok || !res.data.data) {
     return (
       <div role="alert" className="alert alert-error">
-        <span>{res.data.message ?? "Failed to load post."}</span>
+        <span>{res.data.message ?? "Post belum bisa dimuat. Coba lagi nanti."}</span>
       </div>
     );
   }
@@ -43,37 +37,38 @@ export default async function PostDetailPage({
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <Link href="/posts" className="btn btn-ghost btn-sm">
-          &larr; Back to Posts
+        <Link href="/posts" className="btn btn-ghost min-h-11 px-2">
+          &larr; Kembali ke daftar post
         </Link>
       </div>
 
-      <article className="card bg-base-100 shadow-sm">
-        <div className="card-body gap-4">
+      <article className="card bg-base-100 border border-base-300 shadow-sm">
+        <div className="card-body p-6 gap-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h1 className="card-title text-2xl">{post.title}</h1>
-              <p className="text-sm text-base-content/60 mt-1">
-                By {post.author.name} &middot; Created{" "}
-                {formatDate(post.created_at)}
+            <div className="flex flex-col gap-1">
+              <h1 className="font-display font-semibold text-2xl">
+                {post.title}
+              </h1>
+              <p className="text-sm text-base-content/70">
+                {post.author.name} &middot; {formatDate(post.created_at)}
               </p>
             </div>
             {post.is_owner && (
-              <span className="badge badge-primary badge-soft">Mine</span>
+              <span className="badge badge-accent badge-sm font-medium shrink-0">
+                Milik Anda
+              </span>
             )}
           </div>
 
-          <div className="divider my-0" />
-
-          <div className="whitespace-pre-wrap text-base leading-relaxed">
+          <div className="border-t border-base-300 pt-4 whitespace-pre-line text-base leading-relaxed">
             {post.content}
           </div>
 
           {post.is_owner && (
-            <div className="card-actions justify-end pt-4 border-t border-base-200">
+            <div className="card-actions justify-end gap-2 pt-4 border-t border-base-300">
               <Link
                 href={`/posts/${post.id}/edit`}
-                className="btn btn-outline btn-sm"
+                className="btn btn-secondary min-h-11"
               >
                 Edit
               </Link>

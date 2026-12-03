@@ -46,7 +46,7 @@ export async function registerAction(
     return {
       error: res.data.errors
         ? undefined
-        : (res.data.message ?? "Registration failed."),
+        : (res.data.message ?? "Registrasi gagal."),
       errors: res.data.errors,
       values: { name, email },
     };
@@ -72,7 +72,7 @@ export async function loginAction(
     return {
       error: res.data.errors
         ? undefined
-        : (res.data.message ?? "Invalid email or password."),
+        : (res.data.message ?? "Email atau password salah."),
       errors: res.data.errors,
       values: { email },
     };

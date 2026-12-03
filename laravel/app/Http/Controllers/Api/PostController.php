@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Actions\Post\CreatePost;
+use App\Actions\Post\DeletePost;
+use App\Actions\Post\UpdatePost;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
 use App\Http\Resources\PostResource;
 use App\Models\Post;
+use App\Services\PostService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Gate;
@@ -16,24 +20,25 @@ class PostController extends Controller
     /**
      * Display a paginated listing of all posts ordered newest first.
      */
-    public function index(): AnonymousResourceCollection
+    public function index(PostService $posts): AnonymousResourceCollection
     {
-        $posts = Post::query()
-            ->with('user')
-            ->latest()
-            ->orderByDesc('id')
-            ->paginate(10);
+        return PostResource::collection($posts->paginate());
+    }
 
-        return PostResource::collection($posts);
+    /**
+     * Display the specified post.
+     */
+    public function show(Post $post, PostService $posts): PostResource
+    {
+        return new PostResource($posts->detail($post));
     }
 
     /**
      * Store a newly created post.
      */
-    public function store(StorePostRequest $request): JsonResponse
+    public function store(StorePostRequest $request, CreatePost $createPost): JsonResponse
     {
-        $post = $request->user()->posts()->create($request->validated());
-        $post->load('user');
+        $post = $createPost->execute($request->user(), $request->validated());
 
         return (new PostResource($post))
             ->response()
@@ -41,39 +46,23 @@ class PostController extends Controller
     }
 
     /**
-     * Display the specified post.
+     * Update the specified post (owner only via UpdatePostRequest).
      */
-    public function show(Post $post): PostResource
+    public function update(UpdatePostRequest $request, Post $post, UpdatePost $updatePost): PostResource
     {
-        $post->load('user');
-
-        return new PostResource($post);
-    }
-
-    /**
-     * Update the specified post (owner only via UpdatePostRequest / PostPolicy).
-     */
-    public function update(UpdatePostRequest $request, Post $post): PostResource
-    {
-        Gate::authorize('update', $post);
-
-        $post->update($request->validated());
-        $post->load('user');
-
-        return new PostResource($post);
+        return new PostResource($updatePost->execute($post, $request->validated()));
     }
 
     /**
      * Remove the specified post (owner only via PostPolicy).
      */
-    public function destroy(Post $post): JsonResponse
+    public function destroy(Post $post, DeletePost $deletePost): JsonResponse
     {
         Gate::authorize('delete', $post);
-
-        $post->delete();
+        $deletePost->execute($post);
 
         return response()->json([
-            'message' => 'Post deleted successfully.',
+            'message' => 'Post berhasil dihapus.',
         ], 200);
     }
 }
